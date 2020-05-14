@@ -1,0 +1,30 @@
+Hoje, boa parte do que se acessa na Web (portais, blogs, home bankings etc) é baseado em conteúdo dinâmico. O usuário requisita algo ao servidor que, por sua vez, processa essa requisição e devolve uma resposta nova para o usuário.
+Uma das primeiras ideias para esses "geradores dinâmicos" de páginas HTML foi fazer o servidor Web invocar um outro programa externo em cada requisição para gerar o HTML de resposta. Era o famoso CGI que permitia escrever pequenos programas para apresentar páginas dinâmicas usando, por exemplo, Perl, PHP, ASP e até C ou C++.
+Na plataforma Java, a primeira e principal tecnologia capaz de gerar páginas dinâmicas são as Servlets, que surgiram no ano de 1997. Hoje, a versão mais encontrada no mercado é baseada nas versões 2.x, mais especificamente a 2.4 (parte do J2EE 1.4) e a 2.5 (parte do Java EE 5). A última versão disponível é a versão 3.0 lançada em Dezembro de 2009 com o Java EE 6, e que vem sendo gradativamente adotada no mercado.
+
+Uma primeira ideia da servlet seria que cada uma delas é responsável por uma página, sendo que ela lê dados da requisição do cliente e responde com outros dados (uma página HTML, uma imagem GIF etc). Como no Java tentamos sempre que possível trabalhar orientado a objetos, nada mais natural que uma servlet seja representada como um objeto a partir de uma classe Java.
+Cada servlet é, portanto, um objeto Java que recebe tais requisições (request) e produz algo (response), como uma página HTML dinamicamente gerada.
+
+De <https://www.caelum.com.br/apostila-java-web/servlets/#servlets> 
+
+O comportamento das servlets que vamos ver neste capítulo foi definido na classe HttpServlet do pacote javax.servlet.
+A interface Servlet é a que define exatamente como uma servlet funciona, mas não é o que vamos utilizar, uma vez que ela possibilita o uso de qualquer protocolo baseado em requisições e respostas, e não especificamente o HTTP.
+Para escrevermos uma servlet, criamos uma classe Java que estenda HttpServlet e sobrescreva um método chamado service. Esse método será o responsável por atender requisições e gerar as respostas adequadas. Sua assinatura:
+
+    protected void service (HttpServletRequest request,
+            HttpServletResponse response)
+            throws ServletException, IOException {
+        ...
+    }
+
+A cada Servlet criada, a mesma necessita ser mapeada no web.xml, tal como abaixo:
+<servlet>
+        <servlet-name>primeiraServlet</servlet-name>
+        <servlet-class>br.com.caelum.servlet.OiMundo</servlet-class>
+    </servlet>
+Portanto, são necessários dois passos para mapear uma servlet para uma URL:
+• Definir o nome e classe da servlet;
+• Usando o nome da servlet, definir a URL.
+
+
+Meus Servlets são mapeados de acordo com o nome da classe, e as urls com a annotation @WebServlet 
