@@ -1,4 +1,4 @@
-Como eu digo ao Spring framework que dependências de uma classe gerenciar?
+**Como eu digo ao Spring framework que dependências de uma classe gerenciar?**
 
 Fazendo com que uma classe se torne um componente gerenciável, com a annotation @Bean, @Component, ou suas ramificações como @Service, @Entity etc.
 
@@ -8,22 +8,22 @@ O Core do Spring Framework é a injeção de dependências, e o mesmo faz isso a
 
 Na execução da aplicação o Spring procura por possiveis classes que são candidatas a componentes gerenciaveis, geralmente estão com a annotation @Component, ou alguma annotation Spring derivada de component.
 
-Terminologias:
+**Terminologias:**
 
--Beans: São as instancias que o Spring gerencia.
+**-Beans:** São as instancias que o Spring gerencia.
 
--Autowired: Se trata do processo em que o Spring identifica as dependências e identifica as correspondências para essas dependências e as preenche.
+**-Autowired:** Se trata do processo em que o Spring identifica as dependências e identifica as correspondências para essas dependências e as preenche.
 
--Injeção de dependencias: Quando injetamos um atributo em um component, estamos injetando uma dependencia na classe.
+**-Injeção de dependencias:** Quando injetamos um atributo em um component, estamos injetando uma dependencia na classe.
 
 -Inversão de controle: É basicamente em vez de deixar o controle de gerenciamento da propria classe, com ela mesma, fazemos com que o Container Spring gerencie as dependencias da classe.
 
--IOC Container: Representa qualquer processo que implementa a inversão de controle, no contexto da aplicação Spring, trata-se do contexto da aplicação.
+**-IOC Container:** Representa qualquer processo que implementa a inversão de controle, no contexto da aplicação Spring, trata-se do contexto da aplicação.
 
--Application Context: É aonde todos os beans são criados e gerenciados, a parte mais importante do SpringFramework, onde todo o Core do framework acontece.
+**-Application Context:** É aonde todos os beans são criados e gerenciados, a parte mais importante do SpringFramework, onde todo o Core do framework acontece.
 
 
-Uso do @Primary
+**Uso do @Primary**
 
 Se tenho dois componentes que implementam uma mesma interface, como o spring irá saber qual componente desejo utilizar e realizar a injeção automática de dependências?
 
