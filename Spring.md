@@ -30,3 +30,18 @@ Se tenho dois componentes que implementam uma mesma interface, como o spring ir�
 Se existe um preferencia sobre qual componente de uma interface se quer instanciar, pode-se utilizar a annotation @Primary antes da classe, para que  o Spring entenda e de prioridade a tal classe para ser instanciada.
 
 Se a injeção de dependências for implementada corretamente, é um fator de grande facilidade na utilização de testes unitários.
+
+**Bean Scope**
+
+Dado o seguinte codigo:
+
+Person p1 = applicationContext.getBean(Person.class);
+Person p2 = applicationContext.getBean(Person.class);
+
+Singleton: Default ao utilizae o applicationContext, Uma instancia por Spring Context, sendo as duas acima se referir em memória a mesma instancia.
+Prototype: Novo bean sempre que refeita a request.
+Se eu quiser instanciar multiplas instancias de determinado bean, utilizo a annotation @Scope("prototype") antes da declaração da classe, porém esta não é uma boa prática.
+Uma melhor pratica seria @Scope (ConfigurableBeanFactory.SCOPE_PROTOTYPE).
+De forma funcional, p1 e p2 seriam instancias diferentes, com endereços de memórias diferentes.
+
+
